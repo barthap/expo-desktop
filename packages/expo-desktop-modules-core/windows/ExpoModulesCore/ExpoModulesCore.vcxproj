@@ -140,6 +140,10 @@
     <ClCompile Include="$(GeneratedFilesDir)module.g.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
+    <!-- EventEmitter.cpp calls handleJSError, which Microsoft.ReactNative.dll does not export. -->
+    <ClCompile Include="$(ReactNativeDir)\ReactCommon\jserrorhandler\ErrorUtils.cpp" Condition="Exists('$(ReactNativeDir)\ReactCommon\jserrorhandler\ErrorUtils.cpp')">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="..\..\common\cpp\EventEmitter.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
