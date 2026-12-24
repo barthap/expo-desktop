@@ -1,6 +1,6 @@
 {
   "name": "expo-desktop-template-bare-minimum",
-  "version": "55.83.15",
+  "version": "59.89.0",
   "description": "This bare project template includes a minimal setup for using unimodules with React Native.",
   "homepage": "https://github.com/shirakaba/expo-desktop/tree/main/templates/bare-minimum",
   "license": "0BSD",
@@ -21,25 +21,25 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "expo": "55.0.31",
+    "expo": "~59.0.7",
     "expo-desktop": "workspace:^",
     "expo-desktop-modules-core": "workspace:~",
     "expo-desktop-stubs": "workspace:~",
-    "expo-status-bar": "~55.0.6",
-    "react": "catalog:react-native-83",
-    "react-native": "catalog:react-native-83",
-    "react-native-macos": "catalog:react-native-83",
-    "react-native-windows": "catalog:react-native-83"
+    "expo-status-bar": "~59.0.0",
+    "react": "catalog:react-native-89",
+    "react-native": "catalog:react-native-89",
+    "react-native-macos": "catalog:react-native-89",
+    "react-native-windows": "catalog:react-native-89"
   },
   "devDependencies": {
     "@react-native-windows/find-dotnet-tools": "0.0.0-canary.3",
-    "@types/react": "~19.2.17",
+    "@types/react": "~19.3.0",
     "expo-desktop-metro-config": "workspace:~",
     "typescript": "~5.9.2"
   },
   "overrides": {
-    "react": "19.2.0",
-    "react-native": "0.83.10"
+    "react": "19.3.0",
+    "react-native": "0.89.1"
   },
   "expo": {
     "autolinking": {
@@ -53,9 +53,5 @@
         "react-native"
       ]
     }
-  },
-  "patchedDependencies": {
-    "@expo/cli@55.0.36": "patches/@expo/cli@55.0.36.patch",
-    "@react-native-windows/cli@0.83.2": "patches/@react-native-windows/cli@0.83.2.patch"
   }
 }

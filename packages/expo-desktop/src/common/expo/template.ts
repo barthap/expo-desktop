@@ -567,6 +567,7 @@ export async function sanitizeTemplateAsync({
     android: {
       package: androidPackage,
     },
+    // @ts-expect-error `ExpoConfig` has no typings for Windows.
     windows: {
       displayName,
       namespace: windowsNamespace,
@@ -580,7 +581,6 @@ export async function sanitizeTemplateAsync({
       },
     },
     experiments: {
-      // @ts-expect-error Earlier Expo SDKs don't provide typings for this.
       outOfTreePlatforms: true,
     },
   };

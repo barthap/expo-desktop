@@ -1,23 +1,7 @@
 require File.join(File.dirname(`node --print "require.resolve('expo/package.json')"`), "scripts/autolinking")
-require 'pathname'
 
-react_native_macos_path = Pathname.new(
-  Pod::Executable.execute_command(
-    'node',
-    [
-      '-p',
-      'require.resolve("react-native-macos/package.json")',
-    ],
-  ).strip.gsub('/package.json', '')
-).relative_path_from(__dir__).to_path
-
-require Pod::Executable.execute_command(
-  'node',
-  [
-    '-p',
-    "require.resolve('#{react_native_macos_path}/scripts/react_native_pods.rb')",
-  ],
-).strip
+# Loads the CocoaPods functions of react-native and selects the macOS host platform.
+require File.join(File.dirname(`node --print "require.resolve('react-native-macos/package.json')"`), "scripts/react_native_pods")
 
 prepare_react_native_project!
 
@@ -26,46 +10,26 @@ target 'HelloWorld-macOS' do
   use_expo_modules!
 
   config_command = [
-    'npx',
+    'node',
+    '--no-warnings',
+    '--eval',
+    'require(\'expo/bin/autolinking\')',
     'expo-modules-autolinking',
     'react-native-config',
     '--json',
     '--platform',
-    'ios'
+    'macos'
   ]
   config = use_native_modules!(config_command)
 
-  # Flags change depending on the env values.
-  flags = get_default_flags()
-
   use_react_native!(
-    :path => react_native_macos_path,
-    :fabric_enabled => ENV['RCT_NEW_ARCH_ENABLED'] == '1',
+    :path => config[:reactNativePath],
     # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
   post_install do |installer|
-    react_native_post_install(
-      installer,
-      react_native_macos_path
-    )
-
-    # RN macOS 0.83 already declares this Objective-C alias, which Expo's
-    # preprocessor guard cannot detect. Remove Expo's duplicate declaration.
-    react_uikit_header = installer.sandbox.pod_dir('React-RCTUIKit').join('RCTUIKitCompat.h')
-    expo_platform_header = installer.sandbox.pod_dir('ExpoModulesCore').join('ios/Platform/Platform.h')
-    application_alias = '@compatibility_alias UIApplication NSApplication;'
-    if react_uikit_header.file? && expo_platform_header.file? &&
-        react_uikit_header.read.include?(application_alias)
-      contents = expo_platform_header.read
-      if contents.include?(application_alias)
-        patched_contents = contents.sub("#ifndef UIApplication\n#{application_alias}\n#endif", '')
-        raise "Unexpected UIApplication alias in #{expo_platform_header}" if patched_contents == contents
-
-        expo_platform_header.write(patched_contents)
-      end
-    end
+    react_native_post_install(installer, config[:reactNativePath])
 
     # react_native_post_install updates pod targets, but not the resource-bundle
     # targets that CocoaPods creates for privacy manifests. Xcode 27 no longer

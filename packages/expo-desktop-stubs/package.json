@@ -35,8 +35,8 @@
   },
   "devDependencies": {
     "expo-desktop-modules-core": "workspace:^",
-    "react-native": "catalog:react-native-83",
-    "react-native-windows": "catalog:react-native-83"
+    "react-native": "catalog:react-native-89",
+    "react-native-windows": "catalog:react-native-89"
   },
   "peerDependencies": {
     "expo-desktop-modules-core": "workspace:^",

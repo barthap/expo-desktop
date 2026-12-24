@@ -35,12 +35,12 @@
     "codegen-windows": "react-native codegen-windows"
   },
   "devDependencies": {
-    "react-native": "catalog:react-native-83",
-    "react-native-windows": "catalog:react-native-83"
+    "react-native": "catalog:react-native-89",
+    "react-native-windows": "catalog:react-native-89"
   },
   "peerDependencies": {
-    "react-native": "~0.83.0",
-    "react-native-windows": "~0.83.0"
+    "react-native": "~0.89.0",
+    "react-native-windows": "*"
   },
   "codegenConfig": {
     "name": "ExpoDesktopModulesCoreSpec",

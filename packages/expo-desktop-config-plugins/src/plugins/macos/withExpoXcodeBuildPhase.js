@@ -90,7 +90,7 @@ if [[ -z "$BUNDLE_COMMAND" ]]; then
   export BUNDLE_COMMAND="export:embed"
 fi
 
-\`"$NODE_BINARY" --print "require('path').dirname(require.resolve('react-native-macos/package.json')) + '/scripts/react-native-xcode.sh'"\`
+\`"$NODE_BINARY" --print "require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'"\`
     `.trim() + "\n";
 
     // Turn literal linebreaks into symbolic ones up-front to avoid Xcode

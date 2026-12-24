@@ -81,29 +81,50 @@ catalogs:
     expo: ^56.0.9
     react: 19.2.3
     react-native: 0.85.3
+  react-native-89:
+    "@expo/config": ^59.0.4
+    "@expo/config-plugins": ^59.0.4
+    "@expo/config-types": ^59.0.3
+    "@expo/metro-config": ^59.0.6
+    "@expo/prebuild-config": ^59.0.4
+    "@react-native/metro-config": ~0.89.1
+    "@types/react": ~19.3.0
+    expo: ~59.0.7
+    react: 19.3.0
+    react-native: 0.89.1
+    react-native-macos: 0.89.1
+    react-native-windows: 0.0.0-canary.1066
   expo-latest:
-    "@expo/fingerprint": ^0.20.12
-    "@expo/config-plugins": ^56.0.8
-    "@expo/config-types": ^56.0.5
-    "@expo/config": ^56.0.9
-    "@expo/env": ^2.3.0
-    "@expo/json-file": "^10.2.0"
-    "@expo/metro": "^56.0.2"
-    "@expo/package-manager": "^1.12.0"
-    "@expo/plist": "^0.7.0"
-    "@expo/prebuild-config": ^56.0.15
+    "@expo/fingerprint": ^0.23.1
+    "@expo/config-plugins": ^59.0.4
+    "@expo/config-types": ^59.0.3
+    "@expo/config": ^59.0.4
+    "@expo/env": ^2.7.0
+    "@expo/json-file": "^11.3.0"
+    "@expo/metro": "^58.1.1"
+    "@expo/package-manager": "^1.15.0"
+    "@expo/plist": "^0.11.1"
+    "@expo/prebuild-config": ^59.0.4
     "@expo/spawn-async": ^1.8.0
-    "@expo/xcpretty": ^4.4.4
+    "@expo/xcpretty": ^4.4.7
+
+# The preview of the platform-agnostic React Native core is not on npm.
+# `pack-preview.sh` of the React Native fork writes these tarballs.
+overrides:
+  "@rn-agnostic/android": "file:../tarballs/rn-agnostic-android-0.89.1.tgz"
+  "@rn-agnostic/ios": "file:../tarballs/rn-agnostic-ios-0.89.1.tgz"
+  "expo-desktop-modules-core>react-native": "file:../tarballs/react-native-0.89.1.tgz"
+  "expo-desktop-stubs>react-native": "file:../tarballs/react-native-0.89.1.tgz"
+  "expo-desktop-template-bare-minimum>react-native": "file:../tarballs/react-native-0.89.1.tgz"
+  "expo-desktop-template-blank-typescript>react-native": "file:../tarballs/react-native-0.89.1.tgz"
+  "expo-desktop-template-bare-minimum>react-native-macos": "file:../tarballs/react-native-macos-0.89.1.tgz"
+  "expo-desktop-template-blank-typescript>react-native-macos": "file:../tarballs/react-native-macos-0.89.1.tgz"
 
 # Formerly onlyBuiltDependencies/neverBuiltDependencies/ignoredBuiltDependencies
 allowBuilds:
   esbuild: false
 
 nodeLinker: hoisted
-
-patchedDependencies:
-  "@expo/cli@55.0.36": templates/blank-typescript/patches/@expo/cli@55.0.36.patch
-  "@react-native-windows/cli@0.83.2": templates/blank-typescript/patches/@react-native-windows/cli@0.83.2.patch
 
 # Keep installs explicit instead of automatically reinstalling before scripts.
 # r2 only updates the lockfile; install explicitly when dependencies change.

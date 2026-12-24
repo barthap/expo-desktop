@@ -38,7 +38,7 @@ test("updates the macOS bundle phase without changing the template's iOS target"
   const { project, iosScript } = await applyPlugin();
   assert.equal(bundlePhase(project, "-iOS").shellScript, iosScript);
   const script = bundlePhase(project, "-macOS").shellScript;
-  assert.match(script, /react-native-macos\/package\.json/);
+  assert.match(script, /'react-native\/package\.json'/);
   assert.match(script, /macos relative/);
 });
 
