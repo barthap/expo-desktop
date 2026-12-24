@@ -7,7 +7,12 @@
 #include "EventEmitter.h"
 #include "LazyObject.h"
 
+// React Native 0.89 moved this header. The old one only adds a #warning, which MSVC does not accept.
+#if __has_include(<jserrorhandler/ErrorUtils.h>)
+#include <jserrorhandler/ErrorUtils.h>
+#else
 #include <cxxreact/ErrorUtils.h>
+#endif
 
 namespace expo::EventEmitter {
 
