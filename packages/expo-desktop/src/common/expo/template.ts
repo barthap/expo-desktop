@@ -204,10 +204,16 @@ export function getWindowsTemplateStrings({
   packageGuid,
   projectGuid,
   name,
+  buildReactNativeFromSource = false,
 }: {
   packageGuid: string;
   projectGuid: string;
   name: { displayName: string; rdns: string };
+  /**
+   * Compile react-native-windows from the sources in node_modules, instead of
+   * using its prebuilt NuGet packages.
+   */
+  buildReactNativeFromSource?: boolean | undefined;
 }) {
   const namespace = name.rdns.replaceAll(/[-_]/g, "");
   const namespaceCpp = namespace.replaceAll(".", "::");
@@ -242,8 +248,8 @@ export function getWindowsTemplateStrings({
     // before that, so we have a chicken-and-egg problem.
     //
     // Fortunately, it's a non-issue, as this template variable is only used in
-    // the solution file, specifically when `useNugets: false`, which is never
-    // the case, as you can see below.
+    // the solution file, specifically when `useNuGets: false`, which only
+    // prebuild sets, after node modules are installed.
     rnwPathFromProjectRoot: "node_modules\\react-native-windows",
     mainComponentName,
     projectGuidLower: `{${projectGuid.toLowerCase()}}`,
@@ -252,7 +258,7 @@ export function getWindowsTemplateStrings({
     packageGuidUpper: `{${packageGuid.toUpperCase()}}`,
     currentUser: os.userInfo().username,
     devMode,
-    useNuGets: !devMode,
+    useNuGets: !devMode && !buildReactNativeFromSource,
     addReactNativePublicAdoFeed: true || isCanary,
     cppNugetPackages: new Array<unknown>(),
     autolinkPropertiesForProps: "",

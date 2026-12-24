@@ -139,7 +139,11 @@ export async function cloneTemplateAndCopyToProjectAsync({
     const name = readAppNameFromConfig(exp);
 
     const typedConfig = exp as ExpoConfig & {
-      windows?: { projectGuid?: string; packageGuid?: string };
+      windows?: {
+        projectGuid?: string;
+        packageGuid?: string;
+        buildReactNativeFromSource?: boolean;
+      };
     };
     assert(
       typedConfig.windows,
@@ -153,7 +157,7 @@ export async function cloneTemplateAndCopyToProjectAsync({
       typedConfig.windows.projectGuid,
       "Expected windows.projectGuid to have been filled in earlier by ensureConfigAsync().",
     );
-    const { packageGuid, projectGuid } = typedConfig.windows;
+    const { packageGuid, projectGuid, buildReactNativeFromSource } = typedConfig.windows;
 
     // When first unpacking the template, we render the mustache-syntax template
     // strings, including the packageGuid, projectGuid, and namespace.
@@ -166,6 +170,7 @@ export async function cloneTemplateAndCopyToProjectAsync({
       name,
       packageGuid,
       projectGuid,
+      buildReactNativeFromSource,
     });
 
     // TODO(@kitten): This duplicates functionality that `cloneTemplateAsync` can already do
